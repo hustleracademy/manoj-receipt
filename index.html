@@ -1,0 +1,85 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manoj Receipt</title><style>
+*{box-sizing:border-box}body{font:15px system-ui,sans-serif;margin:0;background:#f2f4f7;color:#17212d}header{background:#17364b;color:white;padding:18px}main{padding:14px;max-width:1200px;margin:auto}h1{font-size:23px;margin:0}h2{font-size:18px}label{display:block;font-weight:600;margin:9px 0 4px}input,select,textarea,button{font:inherit;border:1px solid #aeb8c2;border-radius:6px;padding:9px;background:white;color:#17212d;min-width:0}input,select,textarea{width:100%}button{cursor:pointer;background:#17364b;color:white;border:0;padding:10px 15px}button.secondary{background:#e1e7ed;color:#17364b}.panel{background:white;border-radius:12px;padding:14px;margin-bottom:12px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #aeb8c2;padding:5px;text-align:left}th{background:#e5eaf0}td input{border:0;border-radius:0;padding:6px;min-width:90px}td.num input{min-width:65px;width:80px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.total{text-align:right;font-size:20px;font-weight:bold}.hint{color:#526273;font-size:13px}.printonly{display:none}
+@page{size:A4 portrait;margin:10mm}@media print{body{background:white;color:black;font:9pt Arial,sans-serif}header,main{display:none!important}.printonly{display:block!important}#paper h1{font:bold italic 18pt Arial;margin:0 0 2mm}#paper .sub{font:bold italic 9pt Arial;margin:1mm 0}#paper table{table-layout:fixed;width:100%;font:7.5pt Arial;margin-top:4mm}#paper td,#paper th{border:1px solid #222;padding:1.2mm;overflow-wrap:anywhere;word-break:break-word}#paper th{background:#e4e4e4;color:black}#paper tr{break-inside:avoid}#paper .meta{display:block;border:1px solid #222;padding:3mm}#paper .meta>div:last-child{margin-top:2mm;padding-top:2mm;border-top:1px solid #aaa}#paper .foot{margin-top:8mm;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:start}#paper .foot div{min-width:0;text-align:left;padding:0 3mm}#paper .foot div+div{border-left:1px solid #aaa}#paper .total{font-size:11pt;margin-top:3mm;text-align:right}}
+ .datecell{display:flex;align-items:center;min-width:150px;min-height:38px;cursor:pointer}.datecell input{flex:1;min-width:0;width:100%;cursor:pointer}.workmulti{position:relative;min-width:165px}.worktoggle{width:100%;text-align:left;white-space:normal;font-size:13px}.workpanel{background:white;border:1px solid #aeb8c2;padding:6px;max-height:240px;overflow:auto;min-width:190px}.workpanel[hidden]{display:none}.workpanel label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:normal;margin:4px 0;cursor:pointer}.workpanel input[type=checkbox]{width:auto;min-width:0;flex:none} @media print{#paper td{white-space:normal}}
+@media print{dialog{display:none!important}}
+
+/* Refined, more readable visual styling */
+:root{color-scheme:light;--ink:#183247;--accent:#176b68;--accent-dark:#104f50;--gold:#c49a48;--line:#d5e0e5;--paper:#ffffff;--wash:#edf4f3}
+body{font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(145deg,#eaf2f2 0%,#f7f4ec 100%);color:var(--ink)}
+header{background:linear-gradient(110deg,#123b4a,#176b68);padding:24px clamp(18px,4vw,42px);border-bottom:4px solid var(--gold);box-shadow:0 4px 16px #163c4a22}
+header h1{font-size:clamp(26px,3vw,32px);letter-spacing:.2px}header{font-size:16px}
+main{max-width:1320px;padding:22px 18px 36px}
+h2{font-size:21px;color:var(--accent-dark);margin:0 0 12px}
+.panel{padding:20px;border:1px solid #dce7e6;border-radius:15px;margin-bottom:17px;box-shadow:0 5px 18px #244a4a0d}
+label{font-size:16px;margin:11px 0 6px;color:#24485a}
+input,select,textarea,button{font-size:16px;border:1px solid #b8c9cd;border-radius:8px;padding:11px 12px;min-height:44px}
+input:focus,select:focus,textarea:focus{outline:3px solid #176b6830;border-color:var(--accent)}
+button{background:var(--accent);font-weight:650;box-shadow:0 2px 5px #123b4a18;transition:background .15s ease,transform .15s ease}
+button:hover{background:var(--accent-dark)}button:active{transform:translateY(1px)}button.secondary{background:#e7efed;color:var(--accent-dark);border:1px solid #c7d9d5;box-shadow:none}
+.fields{gap:14px}.scroll{border:1px solid var(--line);border-radius:10px}table{font-size:15px}th,td{padding:9px 8px;border-color:var(--line)}th{background:#e6f0ee;color:#1d4d50;font-size:14px;font-weight:750;white-space:nowrap}td input{font-size:15px;padding:8px;min-height:40px}.datecell{min-height:42px}.worktoggle{font-size:14px}.workpanel{border-color:#c7d9d5;border-radius:8px;box-shadow:0 5px 15px #17364b18}.workpanel label{font-size:14px}
+.total{font-size:24px;color:var(--accent-dark);padding:13px 4px 2px}.hint{font-size:14px;color:#526c73}.actions{gap:10px;margin:16px 0}
+@media(max-width:640px){body{font-size:16px}main{padding:14px 10px 26px}.panel{padding:15px}.fields{grid-template-columns:1fr 1fr}th,td{padding:7px 6px}}
+@media print{
+ body{font:10pt/1.35 Arial,sans-serif;color:#111;background:#fff}
+ #paper h1{font:bold 22pt Arial;margin:0 0 2.5mm;color:#153f43}
+ #paper .sub{font:10.5pt/1.35 Arial;margin:1.2mm 0}
+ #paper table{font:9pt/1.3 Arial;margin-top:5mm}
+ #paper td,#paper th{padding:2mm 1.5mm;border:1px solid #333}
+ #paper th{font-size:8.8pt;background:#e7eeee;color:#163e40}
+ #paper .meta{padding:4mm;border:1px solid #333}
+ #paper .meta>div:last-child{margin-top:3mm;padding-top:2.5mm;border-top:1px solid #888;font-size:10.5pt;font-weight:bold}
+ #paper .total{font-size:14pt;margin-top:4mm}
+ #paper .foot{margin-top:12mm;font-size:10pt;line-height:1.4}
+ #paper .foot div{padding:0 4mm}
+}
+
+/* Stronger, consistent receipt borders for the generated PDF */
+@media print{
+ #paper{border:2px solid #173f43;padding:6mm;min-height:0}
+ #paper .meta{border:2px solid #173f43;border-radius:0;padding:4mm}
+ #paper table{border:2px solid #173f43;border-collapse:collapse}
+ #paper td,#paper th{border:1.35px solid #28494b}
+ #paper th{border-bottom:2px solid #173f43}
+ #paper .total{border-bottom:1.5px solid #8a9c99;padding:3mm 1mm 2mm}
+ #paper .foot{border:1.7px solid #173f43;margin-top:9mm;padding:4mm 0}
+ #paper .foot div{padding:1mm 4mm;min-height:10mm}
+ #paper .foot div+div{border-left:1.5px solid #526d6d}
+}
+</style></head><body><header><h1>Manoj Receipt</h1>Goldsmith work receipt maker</header><main>
+<section class="panel"><h2>Receipt heading</h2><div class="fields"><div><label>Title</label><input id="title" value="MANOJ AV" placeholder="Receipt title"></div><div><label>Subtitle</label><input id="sub" value="Goldsmith"></div><div><label>Address</label><input id="address" value="Delhi RO, Karol Bagh"></div><div><label>Phone</label><input id="phone" value="+917838529448"></div><div><label>Shop name</label><select id="shop" aria-label="Shop name"><option value="">Select shop name</option></select></div><div><label>Date</label><input type="date" id="date"></div></div></section>
+<section class="panel"><h2>Work details</h2><p class="hint">Select a date from the calendar for each item. Total is calculated automatically.</p><div class="scroll"><table><thead><tr><th>No.</th><th>Date</th><th>Item</th><th>Weight (g)</th><th>Item type</th><th>Work details</th><th>Labour charges</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><div class="actions"><button id="add">+ Add row</button></div><div class="total">Total: ₹<span id="sum">0.00</span></div></section>
+<section class="panel"><div class="fields"><div><label>Checked by</label><input id="checked"></div><div><label>Approved by</label><input id="approved"></div><div><label>Signature</label><input id="signature"></div></div></section><div class="actions"><button id="print">Generate PDF / Print</button><button class="secondary" id="reset">Clear receipt</button></div><p class="hint">Choose Save as PDF in the Android print dialog. Receipt data stays on this device.</p></main>
+<div id="paper" class="printonly"></div><div id="options"></div><script>
+const choices={"items": ["RING", "CHAIN", "BB-CHAIN", "BANGAL", "CHUTTI", "NATHE", "NECKLACE", "CHOKER", "PAYAL", "TOE RING", "STUD", "NOSE PIN", "BRACELET", "KAMAR BANTH"], "types": ["PLATINUM", "GOLD", "DIAMOND", "SILVER"], "shops": ["AJMER", "AMBALA", "AMBIENCEMALL", "AMRITSAR", "ANISABAD", "ARAH", "AURANGABAD", "BARNALA", "BATHINDA", "BETHIA", "BHAGALPUR", "BHILWARA", "BIKANER", "CHANDIGARHSEC", "DARBHANGA", "DEHRADUN", "DEHRADUNRAJPUR", "DWARKA", "FARIDABAD", "FESARROAD", "FORBESGANJ", "GAYA", "GAURCITY", "GHAZIABAD", "GIPMALL", "GOLDSOUK", "GURUGRAM", "HAJIPUR", "HALDWANI", "HANUMANGARH", "HARIDWAR", "HATWA", "HISAR", "JAHANABAD", "JALANDRA", "JAMMU", "JANAKPURI", "JODHPUR", "KAILASHCOLONY", "KALAMBAGH", "KAMLAnAGAR", "KANKARBAGH", "KARNAL", "KAROLBAGH", "KASHIPUR", "KATIHAR", "KISHANGANJ", "KOTA", "KURUKSHETRA", "MADHUBANI", "MANSAROVAR", "MEERUT", "MOHALI", "MOTIHARI", "MUNGER", "MUZAFARPUR", "NAWADA", "NOIDA", "NOIDASECTOR", "OMAXEMALL", "PALWAL", "PANIPAT", "PASCHIMVIHAR", "PATHANKOT", "PATIALA", "PATNA", "PATNACITY", "PITAMPURA", "PREETVIHAR", "PURNIA", "RAJOURIGARDEN", "RAXUAL", "REWARI", "ROHTAK", "ROHINI", "ROORKEE", "SADARBAZAR", "SAGUNAMORE", "SAHARANPUR", "SAMASTIPUR", "SHAHDARA", "SHREEGANGANAGAR", "SIRSA", "SITAMARI", "SIWAN", "SOJAN", "SONIPAT", "SOUTHEX", "TONKROAD", "UDAIPUR", "VAISHALINAGAR", "VEGASMALL", "YAMUNANAGAR", "ZIRAKPURFRCH"], "works": ["RESIZING", "NORMAL POLISHING", "NORMAL SOLDERING", "LASER SOLDERING", "RODIUM POLISHING", "YELLOW POLISHING", "ROSE POLISHING", "ANITQUE FINISHING", "GAYRU FINISHING", "SCREW MAKING", "HOOK MAKING", "MEENA FIXING", "STONE FIXING", "DIRECT SOLDERING"]};
+for(const [id,values] of Object.entries(choices)){if(id==="shops"){const sel=document.getElementById("shop");for(const v of values){const o=document.createElement("option");o.value=v;o.textContent=v;sel.appendChild(o)}continue;}const dl=document.createElement("datalist");dl.id=id;for(const v of values){const o=document.createElement("option");o.value=v;dl.appendChild(o)}document.getElementById("options").appendChild(dl)}
+
+const $=id=>document.getElementById(id); const fields=['title','sub','address','phone','shop','date','checked','approved','signature'];
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}; $('date').value=today();
+function addRow(v={}){let tr=document.createElement('tr');tr.innerHTML='<td class="index"></td><td class="date-cell"><div class="datecell"><input type="date" class="rowdate" aria-label="Item date"></div></td><td><input list="items" placeholder="Select item"></td><td class="num"><input type="number" min="0" step="any" placeholder="g" aria-label="Weight in grams"></td><td><input list="types" placeholder="Select type"></td><td><div class="workmulti"><button type="button" class="secondary worktoggle">Select work</button><div class="workpanel" hidden></div><input type="hidden" class="workvalue"></div></td><td class="num"><input type="number" min="0" step="0.01" placeholder="0"></td><td><button class="secondary" type="button">×</button></td>';let inputs=tr.querySelectorAll('select,input');['rowdate','item','weight','type','work','charge'].forEach((k,i)=>{let val=v[k]??(k==='rowdate'?($('date').value||today()):'');inputs[i].value=val;});setupWork(tr,inputs[4].value);inputs[0].onchange=update;tr.querySelector('.date-cell').addEventListener('click',e=>{const d=tr.querySelector('.rowdate');if(e.target!==d && typeof d.showPicker==='function'){try{d.showPicker()}catch(err){d.focus()}}});tr.lastElementChild.querySelector('button').onclick=()=>{tr.remove();update()};$('rows').appendChild(tr);update()}
+function setupWork(tr,initial){
+ const root=tr.querySelector('.workmulti'), toggle=root.querySelector('.worktoggle'), panel=root.querySelector('.workpanel'), val=root.querySelector('.workvalue');
+ const selected=new Set((initial||'').split('; ').filter(Boolean));
+ function sync(){val.value=[...selected].join('; ');toggle.textContent=selected.size?val.value:'Select work details';toggle.setAttribute('aria-expanded',String(!panel.hidden));}
+ function option(v){let label=document.createElement('label'), cb=document.createElement('input');cb.type='checkbox';cb.onclick=e=>e.stopPropagation();cb.checked=selected.has(v);cb.onchange=()=>{if(cb.checked)selected.add(v);else selected.delete(v);sync();update()};label.append(cb,document.createTextNode(v));panel.append(label)}
+ [...new Set([...choices.works,...selected])].forEach(option);
+ toggle.onclick=()=>{panel.hidden=!panel.hidden;sync()};sync();
+}
+function data(){return [...$('rows').children].map(tr=>{let a=[...tr.querySelectorAll('select,input:not([type=checkbox])')].map(x=>x.value);return {rowdate:a[0],item:a[1],weight:a[2],type:a[3],work:a[4],charge:a[5]}})}
+function total(){return data().reduce((s,r)=>s+Math.max(0,Number(r.charge)||0),0)}
+function update(){[...$('rows').children].forEach((tr,i)=>tr.querySelector('.index').textContent=i+1);$('sum').textContent=total().toFixed(2);try{localStorage.setItem('receipt',JSON.stringify({fields:Object.fromEntries(fields.map(k=>[k,$(k).value])),rows:data()}))}catch(e){}}
+try{let saved=JSON.parse(localStorage.getItem('receipt'));if(saved){fields.forEach(k=>{if(saved.fields[k]!==undefined){if(k==='shop' && saved.fields[k] && ![...$('shop').options].some(o=>o.value===saved.fields[k])){const o=document.createElement('option');o.value=saved.fields[k];o.textContent=saved.fields[k];$('shop').appendChild(o)}$(k).value=saved.fields[k]}});saved.rows.forEach(addRow)}else addRow()}catch(e){addRow()}
+$('shop').addEventListener('change',update);$('title').onchange=update;document.querySelector('main').addEventListener('input',update);$('add').onclick=()=>addRow();
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function prepare(){let rows=data().filter(r=>Object.values(r).some(v=>v));let title=$('title').value;let date=$('date').value;let html='<div class="meta"><div><h1>'+esc(title)+'</h1>'+['sub','address','phone'].map(k=>'<div class="sub">'+esc($(k).value)+'</div>').join('')+'<div class="sub">SHOP NAME: '+esc($('shop').value)+'</div></div><div>DATE: '+esc(date)+'</div></div><table><colgroup><col style="width:6%"><col style="width:12%"><col style="width:13%"><col style="width:10%"><col style="width:13%"><col style="width:26%"><col style="width:20%"></colgroup><thead><tr>'+['SL NO','DATE','ITEM','WEIGHT (g)','ITEM TYPE','WORK DETAILS','LABOUR CHARGES'].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>';let count=Math.max(1,rows.length);for(let i=0;i<count;i++){let r=rows[i]||{};html+='<tr>'+[i+1,r.rowdate||date,r.item,r.weight,r.type,r.work,r.charge].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>'}html+='</tbody></table><div class="total">TOTAL: ₹'+total().toFixed(2)+'</div><div class="foot"><div>CHECKED BY: '+esc($('checked').value)+'</div><div>APPROVED BY: '+esc($('approved').value)+'</div><div>SIGNATURE: '+esc($('signature').value)+'</div></div>';$('paper').innerHTML=html}
+$('print').onclick=()=>{prepare();if(window.Receipt)window.Receipt.printReceipt();else window.print()};window.addEventListener('beforeprint',prepare);
+$('reset').onclick=()=>{if(!confirm('Clear all receipt entries?'))return;['shop','checked','approved','signature'].forEach(k=>$(k).value='');$('date').value=today();$('rows').innerHTML='';addRow();update()};update();
+</script><script>
+// Open the native date picker when the user taps a date input.
+document.addEventListener('click',function(e){
+ const el=e.target;
+ if(el.matches('input[type="date"]') && typeof el.showPicker==='function'){
+  try{el.showPicker();}catch(err){/* Native date control remains available. */}
+ }
+});
+</script></body></html>
